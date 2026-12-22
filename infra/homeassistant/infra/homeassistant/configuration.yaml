@@ -1,0 +1,20 @@
+default_config:
+
+mqtt:
+  sensor:
+    - name: "Circuit 1 Power (VA)"
+      state_topic: "home/energy/node1/c1"
+      unit_of_measurement: "VA"
+      value_template: "{{ value_json.apparent_w | float }}"
+    - name: "Circuit 1 Current"
+      state_topic: "home/energy/node1/c1"
+      unit_of_measurement: "A"
+      value_template: "{{ value_json.Irms | float }}"
+    - name: "Circuit 1 Energy (Wh)"
+      state_topic: "home/energy/node1/c1"
+      unit_of_measurement: "Wh"
+      value_template: "{{ value_json.wh_total | float }}"
+      state_class: total_increasing
+      device_class: energy
+
+automation: !include automations.yaml

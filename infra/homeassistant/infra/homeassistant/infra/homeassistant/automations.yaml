@@ -1,0 +1,14 @@
+- alias: "High standby power overnight"
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.circuit_1_power_va
+      above: 120
+      for: "00:30:00"
+  condition:
+    - condition: time
+      after: "00:00:00"
+      before: "05:00:00"
+  action:
+    - service: notify.mobile_app_phone
+      data:
+        message: "Standby load > 120 VA for 30 min. Check chargers, TV boxes, or HVAC."
