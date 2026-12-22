@@ -11,7 +11,7 @@
 
 > **Repository:** `Smart-Home-Energy-Monitoring-System` · **Mode:** AI power(Repository Name) · **Status:** Ready for Simulation, MQTT & Hardware Bring-Up
 
----
+----
 
 ## 📌 Overview
 
